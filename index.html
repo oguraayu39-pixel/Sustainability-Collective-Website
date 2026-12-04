@@ -1,101 +1,295 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sustainability Collective</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minerva Sustainability Collective</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <h1>Minerva Sustainability Collective</h1>
-
-    <div id="admin-section" style="display:none; border: 2px solid #444; padding: 15px; margin-top: 20px;">
-        <h3>Admin Data Sync</h3>
-        <p>Upload your reciepts for reembursment.</p>
-        <textarea id="sheetLinks" rows="5" style="width: 100%; font-size: 12px;" placeholder="https://docs.google.com/.../pub?output=csv"></textarea>
-        <br><br>
-        <button onclick="upload()" style="background-color: #28a745; color: white; padding: 10px;">Sync All Words</button>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-dot"></span>
+        <span>Minerva Sustainability Collective</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#activities">Activities</a>
+        <a href="#support">Support @ Minerva</a>
+        <a href="#beyond">Beyond Minerva</a>
+        <a href="#finance">Finance</a>
+        <a href="#admin-guide" class="nav-pill">Admin / Drive</a>
+      </nav>
     </div>
+  </header>
 
-    <hr>
+  <!-- 1. MAIN PAGE (HERO + WHY CLIMATE ACTION) -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge badge-avocado">Global Student Initiative • SF • Tokyo • Buenos Aires • Berlin</span>
+        <h1>Turning Minerva’s Global Rotation Into a Force for Climate Action.</h1>
+        <p class="lead">
+          We are a student-led collective dedicated to shrinking Minerva’s carbon footprint, building circular campus habits across every rotation city, and empowering students with practical sustainability tools.
+        </p>
+        <div class="hero-actions">
+          <a href="#activities" class="btn btn-primary">Explore Current Activities</a>
+          <a href="#support" class="btn btn-outline">How to Get Involved</a>
+        </div>
+      </div>
 
-    <div id="quiz-section">
-        <h3>Quiz Time!</h3>
+      <div class="hero-card">
+        <h3>Why Climate Action Matters Now</h3>
+        <p>
+          Global average emissions sit at <strong>4 tons of CO₂/year</strong> (with a WHO target of <strong>2 tons</strong>). Because Minervans travel across continents each semester, a single student’s rotation flights alone can emit up to <strong>26.75 tons of CO₂</strong>—nearly double an average US citizen’s entire annual footprint.
+        </p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--gg-bridge);">26.75t</span>
+            <span class="stat-label">Est. Flight CO₂ / Student</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" style="color: var(--avocado);">2.0t</span>
+            <span class="stat-label">WHO Sustainable Target</span>
+          </div>
+        </div>
+        <p class="small-note">
+          Inspired by IPCC 1.5°C findings, Extinction Rebellion, and Montreal Protocol successes—collective local action makes systemic change possible.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US PAGE -->
+  <section id="about" class="section bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-pink">Who We Are</span>
+        <h2>About the Collective</h2>
+      </div>
+
+      <!-- Mission -->
+      <div class="mission-banner">
+        <h3>Our Mission & Purpose</h3>
+        <p>
+          Minerva’s global rotation model creates unique environmental challenges—especially in aviation and semesterly move-outs—alongside unmatched opportunities for cross-cultural learning. Our mission is to <strong>measure our impact transparently, foster zero-waste student communities in every rotation city, and equip Minervans to lead sustainable lives and careers worldwide.</strong>
+        </p>
+      </div>
+
+      <!-- Meet the Team (Click to Expand) -->
+      <h3 class="subsection-title">Meet the Team <span class="hint-text">(Click any member card to expand bio)</span></h3>
+      <div id="teamGrid" class="team-grid"></div>
+
+      <!-- Past Experiences & Activities -->
+      <h3 class="subsection-title">Past Experiences & Milestones</h3>
+      <div id="pastExperiencesGrid" class="cards-grid-3"></div>
+
+      <!-- Contacts Directory -->
+      <h3 class="subsection-title">Contacts & Who to Reach Out To</h3>
+      <div id="contactsGrid" class="contacts-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. ACTIVITIES PAGE (SLIDER + CURRENT ACTIVITIES) -->
+  <section id="activities" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-orange">Action on the Ground</span>
+        <h2>Activities & Initiatives</h2>
+        <p>Swipe through highlights from past rotation projects, then dive into our active programs below.</p>
+      </div>
+
+      <!-- Past Activities Image Carousel -->
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" id="prevSlide" aria-label="Previous slide">❮</button>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-btn next" id="nextSlide" aria-label="Next slide">❯</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+
+      <!-- Current & Planned Activities -->
+      <h3 class="subsection-title" style="margin-top: 3rem;">Explore Current & Planned Activities</h3>
+      <p class="section-sub">Click any activity to open its full page with location, schedule, prepared supplies, budget, goals, and volunteer/participant Google Form.</p>
+      <div id="currentActivitiesGrid" class="cards-grid-3"></div>
+    </div>
+  </section>
+
+  <!-- 4. SUPPORT SUSTAINABILITY AS MINERVANS -->
+  <section id="support" class="section bg-dark text-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-avocado">Student Action Guide</span>
+        <h2>Support Sustainability as Minervans</h2>
+        <p>High-impact habits tailored to Minerva’s residence halls and global rotation lifestyle.</p>
+      </div>
+
+      <div class="cards-grid-2">
+        <!-- Low Carbon Flights Card -->
+        <div class="dark-card">
+          <div class="card-tag" style="background: var(--gg-bridge);">Highest Impact</div>
+          <h3>✈️ Booking Low-Carbon Flights @ MU</h3>
+          <ul class="clean-list">
+            <li><strong>Sort by Least CO₂:</strong> Use <em>Google Flights</em> or <em>Kayak</em> (“Least CO₂” filter) to compare emissions before booking on student portals.</li>
+            <li><strong>Choose Fuel-Efficient Airlines:</strong> Look for top-ranked carriers in the <em>Atmosfair Airline Index</em> (e.g., TUI, LATAM, Transavia, Condor).</li>
+            <li><strong>Fly Direct & Avoid Detours:</strong> Nonstop routes avoid fuel-heavy takeoffs. For Buenos Aires or Europe, consider hub connections (e.g., Madrid or Istanbul) or overland trains/buses (<em>ÖBB</em>, <em>FlixBus</em>).</li>
+            <li><strong>Verified Offsets (Last Resort):</strong> When flying is unavoidable, offset via Gold Standard projects like <em>Atmosfair</em>, <em>MyClimate</em>, or <em>Trees for the Future</em>.</li>
+          </ul>
+        </div>
+
+        <!-- Residence Hall Recycling & Circularity -->
+        <div class="dark-card">
+          <div class="card-tag" style="background: var(--avocado);">Daily Campus Life</div>
+          <h3>♻️ Residence Hall Recycling & Zero-Waste</h3>
+          <ul class="clean-list">
+            <li><strong>Master Local Sorting Rules:</strong>
+              <br>• <em>San Francisco:</em> Blue (Recycling), Green (Compost/Food), Black (Landfill).
+              <br>• <em>Tokyo:</em> Separate Burnable, Non-burnable, PET bottles (labels/caps off), and Cans.
+              <br>• <em>Berlin:</em> Yellow (Packaging/Pfand bottles), Blue (Paper), Brown (Bio-waste).
+              <br>• <em>Buenos Aires:</em> Green bags (Recyclables) vs. Black bags (General).
+            </li>
+            <li><strong>Communal Kitchens:</strong> Label shared pantry staples to prevent food waste and bring reusable containers to local markets.</li>
+            <li><strong>Rotation Handoffs:</strong> Donate hangers, adapters, and cookware to the <em>Rotation Drive</em> instead of trashing them.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- How to Join Us & Google Forms -->
+      <div class="join-box">
+        <div class="join-info">
+          <h3>Join the Collective & Share Your Ideas</h3>
+          <div class="join-ways">
+            <div>
+              <strong>1. Volunteer at Events</strong>
+              <p>Help run the Community Garden, Spring Thrift, or Rotation Drive in your city.</p>
+            </div>
+            <div>
+              <strong>2. Participate in Activities</strong>
+              <p>Attend workshops, swap clothes, and join plant-based community dinners.</p>
+            </div>
+            <div>
+              <strong>3. Lead as a Core Member</strong>
+              <p>Manage city chapters, finance tracking, or journal publications.</p>
+            </div>
+          </div>
+        </div>
+        <div class="join-forms">
+          <h4>Quick Student Forms (Google Forms)</h4>
+          <p>Sign up to join our team or submit event ideas, comments, and feedback:</p>
+          <div class="btn-stack">
+            <button class="btn btn-primary" onclick="openFormModal('Join Minerva Sustainability Collective', SITE_DATA.googleLinks.generalJoinFormUrl)">
+              📋 Open Member & Volunteer Sign-Up Form
+            </button>
+            <button class="btn btn-orange" onclick="openFormModal('Suggestions, Ideation & Feedback', SITE_DATA.googleLinks.suggestionFormUrl)">
+              💡 Open Suggestions & Ideation Form
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SUSTAINABILITY BEYOND MINERVA (ROLLING JOURNAL) -->
+  <section id="beyond" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-pink">Rolling Journal & Knowledge Hub</span>
+        <h2>Sustainability Beyond Minerva</h2>
+        <p>Rolling articles, career interviews, daily habits, plant-based rotation city guides, and curated readings.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-bar" id="journalFilters">
+        <button class="filter-btn active" data-category="All">All Topics</button>
+        <button class="filter-btn" data-category="Climate News">Climate News</button>
+        <button class="filter-btn" data-category="Careers in Sustainability">Careers</button>
+        <button class="filter-btn" data-category="Daily Life Tips">Daily Life</button>
+        <button class="filter-btn" data-category="Vegan & Vegetarian Diets">Vegan & Vegetarian</button>
+        <button class="filter-btn" data-category="Recommended Readings">Recommended Readings</button>
+      </div>
+
+      <div id="journalGrid" class="journal-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. FINANCE & TRANSPARENCY PAGE -->
+  <section id="finance" class="section bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-orange">100% Open Ledger</span>
+        <h2>Finance & Budget Transparency</h2>
+        <p>Track our semester and annual budgets, category allocations, and live expense records via Google Sheets.</p>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="cards-grid-3" id="financeSummaryCards"></div>
+
+      <!-- Allocation Visual Bars -->
+      <div class="allocation-card">
+        <h3>Budget Allocation Breakdown</h3>
+        <div id="allocationBars"></div>
+      </div>
+
+      <!-- Embedded Google Spreadsheet -->
+      <div class="sheet-wrapper">
+        <div class="sheet-header">
+          <h3>📊 Live Expense & Allocation Spreadsheet (Google Sheets)</h3>
+          <a id="directSheetLink" href="#" target="_blank" class="btn btn-outline btn-sm">Open in Google Sheets ↗</a>
+        </div>
+        <p class="small-note">Admins update this Google Sheet directly; changes appear automatically on this page.</p>
+        <div class="iframe-container">
+          <iframe id="financeIframe" title="Minerva Sustainability Collective Budget Spreadsheet" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ADMIN & GOOGLE WORKSPACE HUB -->
+  <section id="admin-guide" class="section">
+    <div class="container">
+      <div class="admin-panel">
         <div>
-            <span>Current Score: <b id="scoreDisplay">0</b></span> | 
-            <span>Best Score: <b id="bestScoreDisplay">0</b></span>
+          <span class="badge badge-avocado">Admin & Resource Portal</span>
+          <h2>Google Workspace & GitHub Management</h2>
+          <p>
+            Access shared Google Drive folders, master city guides, and edit website content directly on GitHub without touching layout code.
+          </p>
         </div>
-        <div id="filter-section">
-            <label>Quiz Range:</label>
-            <input type="text" id="startLetter" placeholder="a" maxlength="1" style="width: 30px;">
-            <span> to </span>
-            <input type="text" id="endLetter" placeholder="z" maxlength="1" style="width: 30px;">
-            <br>
-            <label>Timer (seconds): </label>
-            <input type="number" id="timerSetting" value="10" min="3" max="15" style="width: 50px;">
-            <br>
-            <label for="voiceSelect">Audio Accent: </label>
-            <select id="voiceSelect">
-                <option value="">Default System Voice</option>
-            </select>
-            <br>
-            <input type="checkbox" id="practiceOnlyCheckbox"> 
-            <label for="practiceOnlyCheckbox">Quiz only from "Practice More" list</label>
+        <div class="admin-actions">
+          <a id="sharedDriveBtn" href="#" target="_blank" class="btn btn-primary">📁 Open Collective Google Drive</a>
+          <a href="https://github.com/oguraayu39-pixel/Sustainability-Collective-Website/blob/main/data.js" target="_blank" class="btn btn-outline">✏️ Edit Website Data on GitHub</a>
         </div>
-        <button onclick="startQuiz()">Start</button>
-        <!-- <p id="timer">Time left: 15s</p> -->
-        <div id="quiz-controls" style="display:none;">
-            <div class="main-quiz-card">
-                <h2 id="timerDisplay">10s</h2> 
-                
-                <div class="input-container">
-                    <input type="text" id="answerInput" placeholder="Type here..." autocomplete="off">
-                </div>
-                
-                <div id="feedback"></div>
-
-                <div class="button-group">
-                    <button id="submitButton" onclick="checkAnswer()">Submit (Enter)</button>
-                    <button id="nextButton" onclick="startQuiz()" style="display:none;">Next Word (Enter)</button>
-                    <button id="listenButton" onclick="listenAgain()">🔊 Listen Again (Tab)</button>
-                    <button id="practiceMoreButton" onclick="markForPractice()">⭐ Practice This More</button>
-                </div>
-            </div>
-
-            <div class="shortcut-legend">
-                <span><strong>↲ Enter</strong> Submit / Next</span>
-                <span><strong>⇥ Tab</strong> Replay Audio</span>
-            </div>
-        </div>
+      </div>
     </div>
+  </section>
 
-    <hr>
-    <button onclick="toggleStats()">📊 Show Word Statistics</button>
-
-    <div id="stats-wrapper" style="display: none; margin-top: 20px;">
-        <h3>📊 Word Statistics</h3>
-        <button onclick="updateStatsTable()">Refresh Stats</button>
-        <div class="sort-controls" style="margin-bottom: 10px;">
-            <label>Sort by: </label>
-            <select id="sortSelect" onchange="updateStatsTable()">
-                <option value="alpha">A-Z</option>
-                <option value="best">Best Mastered</option>
-                <option value="worst">Least Mastered</option>
-            </select>
-        </div>
-        <table id="statsTable" border="1" style="width:100%; margin-top:10px; border-collapse: collapse;">
-            <thead>
-                <tr style="background-color: #f2f2f2;">
-                    <th>Word</th>
-                    <th>Correct</th>
-                    <th>Incorrect</th>
-                    <th>Practice List</th>
-                </tr>
-            </thead>
-            <tbody id="statsBody">
-                </tbody>
-        </table>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <strong>Minerva Sustainability Collective</strong>
+        <p>San Francisco • Tokyo • Buenos Aires • Berlin • Global</p>
+      </div>
+      <p class="small-note">Managed openly via GitHub & Google Workspace.</p>
     </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <!-- DYNAMIC MODAL (Used for Individual Activity Pages, Journal Articles, & Embedded Google Forms) -->
+  <div id="detailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
