@@ -11,26 +11,26 @@
 </head>
 <body>
 
-  <!-- TOP NAVIGATION (Google Sites Style Multi-Page Tabs) -->
+  <!-- TOP NAVIGATION (Direct onclick handlers guarantee every button works) -->
   <header class="navbar">
     <div class="nav-container">
-      <button class="brand" data-page="home">
+      <button type="button" class="brand" onclick="goPage('home')">
         <span class="brand-leaf">🌿</span>
         <span>Minerva Sustainability Collective</span>
       </button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <button type="button" class="menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">☰</button>
       <nav class="nav-links" id="navLinks">
-        <button class="nav-tab active" data-page="home">Home</button>
-        <button class="nav-tab" data-page="about">About Us</button>
-        <button class="nav-tab" data-page="activities">Activities</button>
-        <button class="nav-tab" data-page="support">Support @ Minerva</button>
-        <button class="nav-tab" data-page="beyond">Beyond Minerva</button>
-        <button class="nav-tab" data-page="finance">Finance</button>
+        <button type="button" class="nav-tab active" data-target="home" onclick="goPage('home')">Home</button>
+        <button type="button" class="nav-tab" data-target="about" onclick="goPage('about')">About Us</button>
+        <button type="button" class="nav-tab" data-target="activities" onclick="goPage('activities')">Activities</button>
+        <button type="button" class="nav-tab" data-target="support" onclick="goPage('support')">Support @ Minerva</button>
+        <button type="button" class="nav-tab" data-target="beyond" onclick="goPage('beyond')">Beyond Minerva</button>
+        <button type="button" class="nav-tab" data-target="finance" onclick="goPage('finance')">Finance</button>
       </nav>
     </div>
   </header>
 
-  <main class="main-wrapper">
+  <main>
 
     <!-- ==========================================
          PAGE 1: HOME
@@ -38,33 +38,39 @@
     <section id="page-home" class="page-view active">
       <div class="hero-block">
         <div class="container">
-          <span class="kicker">SF • Tokyo • Buenos Aires • Berlin</span>
+          <span class="kicker">San Francisco • Tokyo • Buenos Aires • Berlin</span>
           <h1>Practical Climate Action Across Minerva’s Global Rotation.</h1>
           <p class="hero-sub">
-            We are a student-led collective building low-waste residence halls, circular rotation swaps, and lower-carbon travel habits across every Minerva city.
+            We are a student-led collective dedicated to shrinking Minerva’s carbon footprint, building zero-waste residence halls, and empowering Minervans with practical sustainability tools across every rotation city.
           </p>
           <div class="btn-row">
-            <button class="btn btn-green" data-page="activities">Explore Current Activities</button>
-            <button class="btn btn-yellow" data-page="support">How to Get Involved</button>
+            <button type="button" class="btn btn-green" onclick="goPage('activities')">Explore Current Activities</button>
+            <button type="button" class="btn btn-yellow" onclick="goPage('support')">How to Get Involved</button>
           </div>
         </div>
       </div>
 
-      <div class="container section-pad">
+      <div class="container section-spacious">
         <div class="split-2">
           <div class="flat-box box-green-tint">
             <span class="tag tag-green">Who We Are</span>
             <h2>What is the Sustainability Collective?</h2>
-            <p>
-              Living in four countries in four years makes our student footprint unique. We bridge the gap between environmental awareness and everyday student life—running community gardens, thrift markets, end-of-term item drives, and open sustainability guides.
+            <p class="body-lg">
+              Living in four countries in four years makes our student footprint unique. Unlike traditional universities with fixed campuses, Minervans move globally every semester.
+            </p>
+            <p class="body-lg" style="margin-top: 16px;">
+              We bridge the gap between environmental awareness and everyday student life—organizing community gardens, thrift swaps, end-of-semester item drives, and city-specific sustainability guides.
             </p>
           </div>
 
           <div class="flat-box box-yellow-tint">
             <span class="tag tag-orange">Why It Matters</span>
             <h2>Why Climate Action Now?</h2>
-            <p>
-              The WHO sustainable target is <strong>2 tons of CO₂ per person/year</strong> (global average: 4 tons). Because Minervans fly between continents, a single student’s flights alone emit roughly <strong>26.75 tons of CO₂</strong>.
+            <p class="body-lg">
+              According to research by the Sustainability Union of Minerva, our community’s carbon emissions rival those of a much larger traditional university—driven primarily by international flights.
+            </p>
+            <p class="body-lg" style="margin-top: 16px;">
+              While the WHO sustainable target is <strong>2 tons of CO₂ per person/year</strong> (global average: 4 tons), a single Minervan’s rotation flights alone can emit roughly <strong>26.75 tons of CO₂</strong>.
             </p>
             <div class="mini-stats">
               <div>
@@ -72,8 +78,12 @@
                 <span>Est. Flight CO₂ / Student</span>
               </div>
               <div>
+                <strong>4.0t</strong>
+                <span>Global Avg / Person</span>
+              </div>
+              <div>
                 <strong>2.0t</strong>
-                <span>WHO Annual Target</span>
+                <span>WHO Sustainable Target</span>
               </div>
             </div>
           </div>
@@ -89,29 +99,40 @@
         <div class="container">
           <span class="kicker">About Us</span>
           <h1>Our Mission, Team & Track Record</h1>
+          <p class="banner-desc">Meet the students leading sustainability across rotation cities and see what we have built together.</p>
         </div>
       </div>
 
-      <div class="container section-pad">
+      <div class="container section-spacious">
         <!-- Mission -->
-        <div class="flat-box box-yellow-tint" style="margin-bottom: 44px;">
-          <h2>Our Mission & Purpose</h2>
-          <p>
-            To reduce Minerva’s collective environmental footprint through transparent budgeting, city-specific zero-waste systems, and peer-led education that lasts well beyond graduation.
+        <div class="flat-box box-yellow-tint block-gap">
+          <span class="tag tag-orange">Purpose & Vision</span>
+          <h2>Our Mission</h2>
+          <p class="body-lg" style="margin-top: 12px;">
+            Minerva’s global rotation model creates unique environmental challenges—especially in aviation and semesterly move-outs—alongside unmatched opportunities for cross-cultural learning. Our mission is to <strong>measure our impact transparently, foster circular zero-waste student communities in every rotation city, and equip Minervans to lead sustainable lives and careers worldwide.</strong>
           </p>
         </div>
 
-        <!-- Meet the Team (7 Members, Clean Cards, No Stock Photos, No Expand Click) -->
-        <h2 class="block-heading">Meet the Team (7 Members)</h2>
-        <div id="teamGrid" class="team-grid"></div>
+        <!-- Meet the Team (7 Members) -->
+        <div class="block-gap">
+          <h2 class="section-heading">Meet the Team</h2>
+          <p class="section-sub">Seven student coordinators organizing local chapters, budgets, gardens, and educational publications.</p>
+          <div id="teamGrid" class="team-grid"></div>
+        </div>
 
         <!-- Past Experiences -->
-        <h2 class="block-heading" style="margin-top: 52px;">Past Experiences & Activities</h2>
-        <div id="pastExperiencesGrid" class="grid-3"></div>
+        <div class="block-gap">
+          <h2 class="section-heading">Past Experiences & Activities</h2>
+          <p class="section-sub">Key audits, drives, and community initiatives completed by past and current cohorts.</p>
+          <div id="pastExperiencesGrid" class="grid-3"></div>
+        </div>
 
         <!-- Contacts -->
-        <h2 class="block-heading" style="margin-top: 52px;">Contacts & Who to Reach Out To</h2>
-        <div id="contactsGrid" class="grid-3"></div>
+        <div>
+          <h2 class="section-heading">Contacts & Who to Reach Out To</h2>
+          <p class="section-sub">Reach out directly to the relevant working group for collaborations, travel advice, or dietary support.</p>
+          <div id="contactsGrid" class="grid-3"></div>
+        </div>
       </div>
     </section>
 
@@ -123,23 +144,29 @@
         <div class="container">
           <span class="kicker">On the Ground</span>
           <h1>Activities & Rotation Initiatives</h1>
+          <p class="banner-desc">Browse past rotation highlights and open any active program for full details and sign-up forms.</p>
         </div>
       </div>
 
-      <div class="container section-pad">
+      <div class="container section-spacious">
         <!-- Past Activities Slider -->
-        <h2 class="block-heading">Highlights from Past Activities</h2>
-        <div class="carousel-box">
-          <button class="slide-arrow left" id="prevSlide" aria-label="Previous">‹</button>
-          <div class="carousel-track" id="carouselTrack"></div>
-          <button class="slide-arrow right" id="nextSlide" aria-label="Next">›</button>
+        <div class="block-gap">
+          <h2 class="section-heading">Highlights from Past Activities</h2>
+          <p class="section-sub">Use the arrows or dots below to slide through snapshots of our past workshops and drives.</p>
+          <div class="carousel-box">
+            <button type="button" class="slide-arrow left" onclick="moveSlide(-1)" aria-label="Previous">‹</button>
+            <div class="carousel-track" id="carouselTrack"></div>
+            <button type="button" class="slide-arrow right" onclick="moveSlide(1)" aria-label="Next">›</button>
+          </div>
+          <div class="carousel-dots" id="carouselDots"></div>
         </div>
-        <div class="carousel-dots" id="carouselDots"></div>
 
-        <!-- Current & Planned Activities (Each opens its own dedicated page) -->
-        <h2 class="block-heading" style="margin-top: 52px;">Current & Planned Activities</h2>
-        <p class="muted-intro">Select an activity below to open its full page with schedule, supplies, budget, goals, and sign-up form.</p>
-        <div id="currentActivitiesGrid" class="grid-3"></div>
+        <!-- Current & Planned Activities -->
+        <div>
+          <h2 class="section-heading">Current & Planned Activities</h2>
+          <p class="section-sub">Select any initiative below to open its dedicated page with location, schedule, prepared supplies, budget, goals, and sign-up form.</p>
+          <div id="currentActivitiesGrid" class="grid-3"></div>
+        </div>
       </div>
     </section>
 
@@ -147,7 +174,7 @@
          PAGE 3B: INDIVIDUAL ACTIVITY DETAIL PAGE
     =========================================== -->
     <section id="page-activity-detail" class="page-view">
-      <div class="container section-pad" id="activityDetailContainer"></div>
+      <div class="container section-spacious" id="activityDetailContainer"></div>
     </section>
 
     <!-- ==========================================
@@ -158,62 +185,78 @@
         <div class="container">
           <span class="kicker">Student Action Guide</span>
           <h1>Support Sustainability as Minervans</h1>
+          <p class="banner-desc">Practical, high-impact actions tailored to Minerva’s residence halls and global travel schedule.</p>
         </div>
       </div>
 
-      <div class="container section-pad">
-        <div class="split-2">
+      <div class="container section-spacious">
+        <div class="split-2 block-gap">
+          <!-- Low-Carbon Flights -->
           <div class="flat-box">
             <span class="tag tag-orange">Highest Impact</span>
-            <h2>✈️ Booking Low-Carbon Flights</h2>
-            <ul class="simple-list">
-              <li><strong>Sort by Least CO₂:</strong> Check emissions on Google Flights or Kayak (“Least CO₂”) before booking.</li>
-              <li><strong>Pick Fuel-Efficient Carriers:</strong> Prioritize top Atmosfair-ranked airlines (e.g., TUI, LATAM, Transavia, Condor).</li>
-              <li><strong>Fly Direct or Overland:</strong> Nonstop flights cut takeoff fuel burn. For short European/US hops, take trains (ÖBB) or buses (FlixBus).</li>
-              <li><strong>Offset Unavoidable Flights:</strong> Use Gold Standard providers like <em>Atmosfair</em>, <em>MyClimate</em>, or <em>Trees for the Future</em>.</li>
+            <h2>✈️ Booking Low-Carbon Flights @ MU</h2>
+            <p class="body-lg" style="margin-top: 10px;">
+              Flights account for the vast majority of a Minervan’s carbon footprint. Small booking adjustments can cut emissions by up to 50% without major cost increases:
+            </p>
+            <ul class="spacious-list">
+              <li><strong>Sort by Least CO₂:</strong> Always check emissions on <em>Google Flights</em> or <em>Kayak</em> (“Least CO₂” filter) before purchasing through student portals like StudentUniverse or Skyscanner.</li>
+              <li><strong>Pick Fuel-Efficient Airlines:</strong> Consult the independent <em>Atmosfair Airline Index</em> (top carriers include TUI Airways, LATAM Brasil, Transavia, SunExpress, and Condor).</li>
+              <li><strong>Fly Direct & Avoid Detours:</strong> Nonstop routes avoid extra takeoffs and circuitous layovers. For Taipei–US, direct or Hong Kong routes save ~50% CO₂ compared to Southeast Asia detours.</li>
+              <li><strong>Travel Overland When Possible:</strong> Within Europe (Berlin/London), use <em>ÖBB</em> trains or <em>FlixBus</em> instead of short-haul flights.</li>
+              <li><strong>Offset Unavoidable Flights:</strong> Support verified Gold Standard projects via <em>Atmosfair</em>, <em>MyClimate</em>, <em>Trees for the Future</em>, <em>Climatefriendly</em>, or <em>NativeEnergy</em>.</li>
             </ul>
           </div>
 
+          <!-- Residence Hall Recycling -->
           <div class="flat-box">
-            <span class="tag tag-green">Residence Halls</span>
-            <h2>♻️ Waste Sorting Across Rotation Cities</h2>
-            <ul class="simple-list">
-              <li><strong>San Francisco:</strong> Blue (Recycling), Green (Compost), Black (Landfill).</li>
-              <li><strong>Tokyo:</strong> Separate Burnable, Non-burnable, PET bottles (caps/labels removed), and Cans.</li>
-              <li><strong>Berlin:</strong> Yellow (Packaging / Pfand deposit bottles), Blue (Paper), Brown (Bio-waste).</li>
-              <li><strong>Buenos Aires:</strong> Green bags (Recyclables) vs. Black bags (General waste).</li>
-              <li><strong>End-of-Term:</strong> Donate kitchenware & hangers to the <em>Rotation Drive</em>.</li>
+            <span class="tag tag-green">Daily Residence Life</span>
+            <h2>♻️ Waste Sorting & Zero-Waste in Residence Halls</h2>
+            <p class="body-lg" style="margin-top: 10px;">
+              Every rotation city has distinct municipal waste rules. Follow your hall’s local sorting system:
+            </p>
+            <ul class="spacious-list">
+              <li><strong>San Francisco:</strong> <em>Blue</em> for clean paper, cans, glass, and rigid plastics; <em>Green</em> for food scraps and compostable paper; <em>Black</em> for landfill only.</li>
+              <li><strong>Tokyo:</strong> Strictly separate <em>Burnable</em>, <em>Non-burnable</em>, <em>PET Bottles</em> (rinse, remove caps and plastic labels), and <em>Cans/Glass</em> on designated collection days.</li>
+              <li><strong>Berlin:</strong> <em>Yellow (Gelber Sack)</em> for packaging; <em>Blue</em> for paper/cardboard; <em>Brown</em> for organic bio-waste; return bottles with the <em>Pfand</em> symbol to supermarkets for cash deposit.</li>
+              <li><strong>Buenos Aires:</strong> Separate dry recyclables into <em>Green bags/bins</em> and wet/organic waste into <em>Black bags</em>.</li>
+              <li><strong>Communal Kitchens & Move-Out:</strong> Label shared pantry items to prevent spoilage, and donate cookware, hangers, and adapters to the <em>Rotation Drive</em>.</li>
             </ul>
           </div>
         </div>
 
         <!-- How to Join Us & Forms -->
-        <div class="flat-box box-yellow-tint" style="margin-top: 36px;">
-          <h2>How to Join Us & Share Ideas</h2>
-          <div class="grid-3" style="margin: 20px 0;">
+        <div class="flat-box box-yellow-tint">
+          <span class="tag tag-green">Get Involved</span>
+          <h2>How to Join Us & Share Your Ideas</h2>
+          <p class="body-lg" style="margin-top: 8px;">Whether you have an hour a month or want to lead a city chapter, there is a place for you:</p>
+
+          <div class="grid-3" style="margin: 28px 0;">
             <div class="mini-card">
-              <strong>1. Volunteer</strong>
-              <p>Help run the Community Garden, Spring Thrift, or Rotation Drive in your city.</p>
+              <span class="tag tag-green">Option 1</span>
+              <h3>Volunteer at Events</h3>
+              <p>Help run shifts at the Community Garden, Spring Thrift, or end-of-semester Rotation Drive in your city.</p>
             </div>
             <div class="mini-card">
-              <strong>2. Participate</strong>
-              <p>Join workshops, clothing swaps, and plant-based dinners.</p>
+              <span class="tag tag-orange">Option 2</span>
+              <h3>Participate in Activities</h3>
+              <p>Attend hands-on workshops, swap clothes, and join communal plant-based dinners.</p>
             </div>
             <div class="mini-card">
-              <strong>3. Lead as Core Member</strong>
-              <p>Coordinate city chapters, budgets, or rolling journal articles.</p>
+              <span class="tag tag-pink">Option 3</span>
+              <h3>Lead as a Core Member</h3>
+              <p>Coordinate city operations, manage transparent budgets, or edit our rolling sustainability journal.</p>
             </div>
           </div>
 
           <div class="btn-row">
-            <button class="btn btn-green" onclick="toggleInlineForm('join')">📋 Open Member & Volunteer Sign-Up Form</button>
-            <button class="btn btn-yellow" onclick="toggleInlineForm('suggestion')">💡 Open Suggestions & Ideation Form</button>
+            <button type="button" class="btn btn-green" onclick="toggleInlineForm('join')">📋 Open Member & Volunteer Sign-Up Form</button>
+            <button type="button" class="btn btn-yellow" onclick="toggleInlineForm('suggestion')">💡 Open Suggestions, Comments & Ideation Form</button>
           </div>
 
           <div id="inlineFormContainer" class="inline-form-box" style="display:none;">
             <div class="form-top-bar">
               <strong id="inlineFormTitle">Form</strong>
-              <button class="btn-text" onclick="document.getElementById('inlineFormContainer').style.display='none'">Close ✕</button>
+              <button type="button" class="btn-text" onclick="document.getElementById('inlineFormContainer').style.display='none'">Close Form ✕</button>
             </div>
             <iframe id="inlineFormIframe" title="Student Google Form"></iframe>
           </div>
@@ -227,20 +270,21 @@
     <section id="page-beyond" class="page-view">
       <div class="page-banner banner-yellow">
         <div class="container">
-          <span class="kicker">Rolling Journal</span>
+          <span class="kicker">Rolling Journal & Resource Hub</span>
           <h1>Sustainability Beyond Minerva</h1>
+          <p class="banner-desc">Updated on a rolling basis: climate journalism, sustainability careers, daily habits, plant-based city guides, and recommended readings.</p>
         </div>
       </div>
 
-      <div class="container section-pad">
-        <!-- Topic Tabs -->
+      <div class="container section-spacious">
+        <!-- Topic Filter Bar -->
         <div class="filter-bar" id="journalFilters">
-          <button class="filter-btn active" data-category="All">All Topics</button>
-          <button class="filter-btn" data-category="Climate News">1. Climate News</button>
-          <button class="filter-btn" data-category="Careers in Sustainability">2. Careers</button>
-          <button class="filter-btn" data-category="Daily Life Tips">3. Daily Life</button>
-          <button class="filter-btn" data-category="Vegan & Vegetarian Diets">4. Vegan & Vegetarian</button>
-          <button class="filter-btn" data-category="Recommended Readings">5. Recommended Readings</button>
+          <button type="button" class="filter-btn active" onclick="filterJournal('All', this)">All Topics</button>
+          <button type="button" class="filter-btn" onclick="filterJournal('Climate News', this)">1. Climate News</button>
+          <button type="button" class="filter-btn" onclick="filterJournal('Careers in Sustainability', this)">2. Careers in Sustainability</button>
+          <button type="button" class="filter-btn" onclick="filterJournal('Daily Life Tips', this)">3. Daily Life Tips</button>
+          <button type="button" class="filter-btn" onclick="filterJournal('Vegan & Vegetarian Diets', this)">4. Vegan & Vegetarian Diets</button>
+          <button type="button" class="filter-btn" onclick="filterJournal('Recommended Readings', this)">5. Recommended Readings</button>
         </div>
 
         <div id="journalGrid" class="grid-2"></div>
@@ -253,25 +297,29 @@
     <section id="page-finance" class="page-view">
       <div class="page-banner banner-green">
         <div class="container">
-          <span class="kicker">Open Ledger</span>
+          <span class="kicker">100% Open Ledger</span>
           <h1>Finance & Semester Budget</h1>
+          <p class="banner-desc">See our total semester and school year budgets, category allocations, and live spending via Google Sheets.</p>
         </div>
       </div>
 
-      <div class="container section-pad">
-        <div class="grid-3" id="financeSummaryCards"></div>
+      <div class="container section-spacious">
+        <div class="grid-3 block-gap" id="financeSummaryCards"></div>
 
-        <div class="flat-box" style="margin-top: 28px;">
+        <div class="flat-box block-gap">
           <h2>How We Allocate Our Budget</h2>
-          <div id="allocationBars" style="margin-top: 16px;"></div>
+          <p class="section-sub">Proportional funding across our core student initiatives for the current semester.</p>
+          <div id="allocationBars" style="margin-top: 24px;"></div>
         </div>
 
-        <div class="flat-box" style="margin-top: 28px;">
+        <div class="flat-box">
           <div class="sheet-header">
-            <h2>Live Expense Tracking (Google Sheets)</h2>
+            <div>
+              <h2>Live Expense & Budget Spreadsheet</h2>
+              <p class="section-sub" style="margin-bottom:0;">Managed directly via Google Sheets—updates automatically whenever receipts are logged.</p>
+            </div>
             <a id="directSheetLink" href="#" target="_blank" class="btn btn-yellow btn-sm">Open in Google Sheets ↗</a>
           </div>
-          <p class="muted-intro">Updated directly by our finance team via Google Spreadsheets.</p>
           <div class="iframe-wrap">
             <iframe id="financeIframe" title="Finance Google Sheet"></iframe>
           </div>
@@ -290,9 +338,9 @@
   </footer>
 
   <!-- JOURNAL ARTICLE READER MODAL -->
-  <div id="articleModal" class="modal-backdrop">
+  <div id="articleModal" class="modal-backdrop" onclick="if(event.target===this) closeArticleModal()">
     <div class="modal-box">
-      <button class="modal-close" id="closeArticleModal">✕</button>
+      <button type="button" class="modal-close" onclick="closeArticleModal()">✕</button>
       <div id="articleModalBody"></div>
     </div>
   </div>
