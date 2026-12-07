@@ -4,18 +4,627 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minerva Sustainability Collective</title>
-  <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-purple: #1C0B19;
+      --avocado: #688E26;
+      --orange-yellow: #FAA613;
+      --gg-bridge: #F44708;
+      --lavender-pink: #E5A4CB;
+
+      --paper: #FBF9F5;
+      --white: #FFFFFF;
+      --green-soft: #EEF4E4;
+      --yellow-soft: #FEF5E2;
+      --text-muted: #4A3E48;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper);
+      color: var(--dark-purple);
+      line-height: 1.85;
+      font-size: 16.5px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.25;
+      color: var(--dark-purple);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* TOP BAR */
+    .navbar {
+      background-color: var(--avocado);
+      border-bottom: 3px solid var(--dark-purple);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 2px solid transparent;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-tab:hover { background-color: rgba(255, 255, 255, 0.18); }
+
+    .nav-tab.active {
+      background-color: var(--orange-yellow);
+      color: var(--dark-purple);
+      border-color: var(--dark-purple);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* PAGE VIEWS */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* GENEROUS HERO & BANNERS */
+    .hero-block {
+      background-color: var(--yellow-soft);
+      border-bottom: 3px solid var(--dark-purple);
+      padding: 112px 0;
+    }
+
+    .hero-block h1 {
+      font-size: 3.1rem;
+      max-width: 840px;
+      margin: 18px 0 26px;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 740px;
+      margin-bottom: 40px;
+      line-height: 1.85;
+    }
+
+    .page-banner {
+      padding: 84px 0;
+      border-bottom: 3px solid var(--dark-purple);
+    }
+
+    .banner-green { background-color: var(--green-soft); }
+    .banner-yellow { background-color: var(--yellow-soft); }
+
+    .page-banner h1 {
+      font-size: 2.65rem;
+      margin: 12px 0 16px;
+    }
+
+    .banner-desc {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--avocado);
+    }
+
+    /* WIDE SECTION & BLOCK SPACING */
+    .section-spacious {
+      padding: 104px 0 128px;
+    }
+
+    .block-gap {
+      margin-bottom: 96px;
+    }
+
+    .section-heading {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      max-width: 780px;
+    }
+
+    /* BUTTONS */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 15px 28px;
+      border-radius: 9px;
+      border: 2px solid var(--dark-purple);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sm { padding: 10px 18px; font-size: 0.9rem; }
+    .btn-green { background-color: var(--avocado); color: var(--white); }
+    .btn-yellow { background-color: var(--orange-yellow); color: var(--dark-purple); }
+    .btn-outline { background-color: var(--white); color: var(--dark-purple); }
+    .btn-text { background: none; border: none; font-weight: 700; cursor: pointer; color: var(--dark-purple); }
+
+    /* SPACIOUS GRIDS & BOXES */
+    .split-2, .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 48px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 38px;
+    }
+
+    .flat-box {
+      background-color: var(--white);
+      border: 2px solid var(--dark-purple);
+      border-radius: var(--radius);
+      padding: 50px;
+    }
+
+    .box-green-tint { background-color: var(--green-soft); }
+    .box-yellow-tint { background-color: var(--yellow-soft); }
+
+    .flat-box h2 {
+      font-size: 1.75rem;
+      margin-bottom: 18px;
+    }
+
+    .flat-box p + p {
+      margin-top: 20px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 2px solid var(--dark-purple);
+    }
+
+    .mini-stats strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      color: var(--gg-bridge);
+      margin-bottom: 4px;
+    }
+
+    .mini-stats span {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* TAGS */
+    .tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .tag-green  { background-color: var(--avocado); color: var(--white); }
+    .tag-orange { background-color: var(--orange-yellow); color: var(--dark-purple); }
+    .tag-pink   { background-color: var(--lavender-pink); color: var(--dark-purple); }
+
+    /* TEAM GRID (7 Members) */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 34px;
+    }
+
+    .member-card {
+      background-color: var(--white);
+      border: 2px solid var(--dark-purple);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--avocado);
+      color: var(--white);
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--dark-purple);
+    }
+
+    .member-card:nth-child(even) .avatar-circle {
+      background-color: var(--orange-yellow);
+      color: var(--dark-purple);
+    }
+
+    .member-role {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--avocado);
+      margin-top: 2px;
+    }
+
+    /* CARDS */
+    .card {
+      background-color: var(--white);
+      border: 2px solid var(--dark-purple);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .card-bottom {
+      margin-top: auto;
+      padding-top: 28px;
+    }
+
+    .mini-card {
+      background-color: var(--white);
+      border: 2px solid var(--dark-purple);
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .mini-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    /* CAROUSEL */
+    .carousel-box {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--dark-purple);
+      border-radius: var(--radius);
+      background-color: var(--green-soft);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      padding: 64px 96px;
+    }
+
+    .carousel-slide h3 { font-size: 1.7rem; margin-bottom: 12px; }
+
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--dark-purple);
+      background-color: var(--orange-yellow);
+      color: var(--dark-purple);
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .slide-arrow.left { left: 22px; }
+    .slide-arrow.right { right: 22px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--dark-purple);
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--avocado);
+      width: 32px;
+      border-radius: 99px;
+    }
+
+    /* INDIVIDUAL ACTIVITY DETAIL PAGE */
+    .detail-header {
+      background-color: var(--green-soft);
+      border: 2px solid var(--dark-purple);
+      border-radius: var(--radius);
+      padding: 48px;
+      margin: 28px 0 40px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 26px;
+      margin-bottom: 44px;
+    }
+
+    .meta-item {
+      background-color: var(--yellow-soft);
+      border: 2px solid var(--dark-purple);
+      border-radius: 10px;
+      padding: 26px;
+    }
+
+    /* LISTS & FORMS */
+    .spacious-list {
+      padding-left: 24px;
+      margin-top: 20px;
+    }
+
+    .spacious-list li {
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .inline-form-box {
+      margin-top: 36px;
+      background-color: var(--white);
+      border: 2px solid var(--dark-purple);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .form-top-bar {
+      background-color: var(--green-soft);
+      padding: 16px 24px;
+      border-bottom: 2px solid var(--dark-purple);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .inline-form-box iframe, .iframe-wrap iframe {
+      width: 100%;
+      height: 540px;
+      border: none;
+      display: block;
+    }
+
+    .iframe-wrap {
+      border: 2px solid var(--dark-purple);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+
+    /* JOURNAL FILTERS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .filter-btn {
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--dark-purple);
+      background-color: var(--white);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--avocado);
+      color: var(--white);
+    }
+
+    /* FINANCE BARS */
+    .alloc-row { margin-bottom: 28px; }
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .bar-bg {
+      height: 18px;
+      background-color: var(--paper);
+      border: 2px solid var(--dark-purple);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 11, 25, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background-color: var(--white);
+      border: 3px solid var(--dark-purple);
+      border-radius: var(--radius);
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 48px;
+    }
+
+    .modal-close {
+      float: right;
+      background-color: var(--orange-yellow);
+      border: 2px solid var(--dark-purple);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .article-body h4 {
+      margin: 28px 0 12px;
+      font-size: 1.2rem;
+      color: var(--avocado);
+    }
+
+    .article-body ul { padding-left: 24px; }
+    .article-body li { margin-bottom: 14px; }
+
+    /* FOOTER */
+    .footer {
+      background-color: var(--dark-purple);
+      color: var(--white);
+      padding: 40px 0;
+      font-size: 0.96rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .container, .nav-container { padding: 0 22px; }
+      .split-2, .grid-2 { grid-template-columns: 1fr; }
+      .flat-box, .card { padding: 28px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background-color: var(--avocado);
+        padding: 24px;
+        border-bottom: 3px solid var(--dark-purple);
+      }
+      .nav-links.open { display: flex; }
+      .carousel-slide { padding: 40px 54px; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- TOP NAVIGATION (Direct onclick handlers guarantee every button works) -->
+  <!-- TOP NAVIGATION -->
   <header class="navbar">
     <div class="nav-container">
       <button type="button" class="brand" onclick="goPage('home')">
-        <span class="brand-leaf">🌿</span>
+        <span>🌿</span>
         <span>Minerva Sustainability Collective</span>
       </button>
       <button type="button" class="menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">☰</button>
@@ -32,9 +641,7 @@
 
   <main>
 
-    <!-- ==========================================
-         PAGE 1: HOME
-    =========================================== -->
+    <!-- PAGE 1: HOME -->
     <section id="page-home" class="page-view active">
       <div class="hero-block">
         <div class="container">
@@ -55,10 +662,10 @@
           <div class="flat-box box-green-tint">
             <span class="tag tag-green">Who We Are</span>
             <h2>What is the Sustainability Collective?</h2>
-            <p class="body-lg">
+            <p>
               Living in four countries in four years makes our student footprint unique. Unlike traditional universities with fixed campuses, Minervans move globally every semester.
             </p>
-            <p class="body-lg" style="margin-top: 16px;">
+            <p>
               We bridge the gap between environmental awareness and everyday student life—organizing community gardens, thrift swaps, end-of-semester item drives, and city-specific sustainability guides.
             </p>
           </div>
@@ -66,10 +673,10 @@
           <div class="flat-box box-yellow-tint">
             <span class="tag tag-orange">Why It Matters</span>
             <h2>Why Climate Action Now?</h2>
-            <p class="body-lg">
+            <p>
               According to research by the Sustainability Union of Minerva, our community’s carbon emissions rival those of a much larger traditional university—driven primarily by international flights.
             </p>
-            <p class="body-lg" style="margin-top: 16px;">
+            <p>
               While the WHO sustainable target is <strong>2 tons of CO₂ per person/year</strong> (global average: 4 tons), a single Minervan’s rotation flights alone can emit roughly <strong>26.75 tons of CO₂</strong>.
             </p>
             <div class="mini-stats">
@@ -91,9 +698,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         PAGE 2: ABOUT US
-    =========================================== -->
+    <!-- PAGE 2: ABOUT US -->
     <section id="page-about" class="page-view">
       <div class="page-banner banner-green">
         <div class="container">
@@ -104,30 +709,26 @@
       </div>
 
       <div class="container section-spacious">
-        <!-- Mission -->
         <div class="flat-box box-yellow-tint block-gap">
           <span class="tag tag-orange">Purpose & Vision</span>
           <h2>Our Mission</h2>
-          <p class="body-lg" style="margin-top: 12px;">
+          <p>
             Minerva’s global rotation model creates unique environmental challenges—especially in aviation and semesterly move-outs—alongside unmatched opportunities for cross-cultural learning. Our mission is to <strong>measure our impact transparently, foster circular zero-waste student communities in every rotation city, and equip Minervans to lead sustainable lives and careers worldwide.</strong>
           </p>
         </div>
 
-        <!-- Meet the Team (7 Members) -->
         <div class="block-gap">
-          <h2 class="section-heading">Meet the Team</h2>
+          <h2 class="section-heading">Meet the Team (7 Members)</h2>
           <p class="section-sub">Seven student coordinators organizing local chapters, budgets, gardens, and educational publications.</p>
           <div id="teamGrid" class="team-grid"></div>
         </div>
 
-        <!-- Past Experiences -->
         <div class="block-gap">
           <h2 class="section-heading">Past Experiences & Activities</h2>
           <p class="section-sub">Key audits, drives, and community initiatives completed by past and current cohorts.</p>
           <div id="pastExperiencesGrid" class="grid-3"></div>
         </div>
 
-        <!-- Contacts -->
         <div>
           <h2 class="section-heading">Contacts & Who to Reach Out To</h2>
           <p class="section-sub">Reach out directly to the relevant working group for collaborations, travel advice, or dietary support.</p>
@@ -136,9 +737,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         PAGE 3: ACTIVITIES OVERVIEW
-    =========================================== -->
+    <!-- PAGE 3: ACTIVITIES OVERVIEW -->
     <section id="page-activities" class="page-view">
       <div class="page-banner banner-yellow">
         <div class="container">
@@ -149,7 +748,6 @@
       </div>
 
       <div class="container section-spacious">
-        <!-- Past Activities Slider -->
         <div class="block-gap">
           <h2 class="section-heading">Highlights from Past Activities</h2>
           <p class="section-sub">Use the arrows or dots below to slide through snapshots of our past workshops and drives.</p>
@@ -161,7 +759,6 @@
           <div class="carousel-dots" id="carouselDots"></div>
         </div>
 
-        <!-- Current & Planned Activities -->
         <div>
           <h2 class="section-heading">Current & Planned Activities</h2>
           <p class="section-sub">Select any initiative below to open its dedicated page with location, schedule, prepared supplies, budget, goals, and sign-up form.</p>
@@ -170,16 +767,12 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         PAGE 3B: INDIVIDUAL ACTIVITY DETAIL PAGE
-    =========================================== -->
+    <!-- PAGE 3B: INDIVIDUAL ACTIVITY DETAIL PAGE -->
     <section id="page-activity-detail" class="page-view">
       <div class="container section-spacious" id="activityDetailContainer"></div>
     </section>
 
-    <!-- ==========================================
-         PAGE 4: SUPPORT SUSTAINABILITY AS MINERVANS
-    =========================================== -->
+    <!-- PAGE 4: SUPPORT SUSTAINABILITY AS MINERVANS -->
     <section id="page-support" class="page-view">
       <div class="page-banner banner-green">
         <div class="container">
@@ -191,27 +784,25 @@
 
       <div class="container section-spacious">
         <div class="split-2 block-gap">
-          <!-- Low-Carbon Flights -->
           <div class="flat-box">
             <span class="tag tag-orange">Highest Impact</span>
             <h2>✈️ Booking Low-Carbon Flights @ MU</h2>
-            <p class="body-lg" style="margin-top: 10px;">
+            <p>
               Flights account for the vast majority of a Minervan’s carbon footprint. Small booking adjustments can cut emissions by up to 50% without major cost increases:
             </p>
             <ul class="spacious-list">
               <li><strong>Sort by Least CO₂:</strong> Always check emissions on <em>Google Flights</em> or <em>Kayak</em> (“Least CO₂” filter) before purchasing through student portals like StudentUniverse or Skyscanner.</li>
-              <li><strong>Pick Fuel-Efficient Airlines:</strong> Consult the independent <em>Atmosfair Airline Index</em> (top carriers include TUI Airways, LATAM Brasil, Transavia, SunExpress, and Condor).</li>
+              <li><strong>Pick Fuel-Efficient Carriers:</strong> Consult the independent <em>Atmosfair Airline Index</em> (top carriers include TUI Airways, LATAM Brasil, Transavia, SunExpress, and Condor).</li>
               <li><strong>Fly Direct & Avoid Detours:</strong> Nonstop routes avoid extra takeoffs and circuitous layovers. For Taipei–US, direct or Hong Kong routes save ~50% CO₂ compared to Southeast Asia detours.</li>
               <li><strong>Travel Overland When Possible:</strong> Within Europe (Berlin/London), use <em>ÖBB</em> trains or <em>FlixBus</em> instead of short-haul flights.</li>
               <li><strong>Offset Unavoidable Flights:</strong> Support verified Gold Standard projects via <em>Atmosfair</em>, <em>MyClimate</em>, <em>Trees for the Future</em>, <em>Climatefriendly</em>, or <em>NativeEnergy</em>.</li>
             </ul>
           </div>
 
-          <!-- Residence Hall Recycling -->
           <div class="flat-box">
             <span class="tag tag-green">Daily Residence Life</span>
             <h2>♻️ Waste Sorting & Zero-Waste in Residence Halls</h2>
-            <p class="body-lg" style="margin-top: 10px;">
+            <p>
               Every rotation city has distinct municipal waste rules. Follow your hall’s local sorting system:
             </p>
             <ul class="spacious-list">
@@ -224,13 +815,12 @@
           </div>
         </div>
 
-        <!-- How to Join Us & Forms -->
         <div class="flat-box box-yellow-tint">
           <span class="tag tag-green">Get Involved</span>
           <h2>How to Join Us & Share Your Ideas</h2>
-          <p class="body-lg" style="margin-top: 8px;">Whether you have an hour a month or want to lead a city chapter, there is a place for you:</p>
+          <p>Whether you have an hour a month or want to lead a city chapter, there is a place for you:</p>
 
-          <div class="grid-3" style="margin: 28px 0;">
+          <div class="grid-3" style="margin: 34px 0;">
             <div class="mini-card">
               <span class="tag tag-green">Option 1</span>
               <h3>Volunteer at Events</h3>
@@ -264,9 +854,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         PAGE 5: SUSTAINABILITY BEYOND MINERVA
-    =========================================== -->
+    <!-- PAGE 5: SUSTAINABILITY BEYOND MINERVA -->
     <section id="page-beyond" class="page-view">
       <div class="page-banner banner-yellow">
         <div class="container">
@@ -277,7 +865,6 @@
       </div>
 
       <div class="container section-spacious">
-        <!-- Topic Filter Bar -->
         <div class="filter-bar" id="journalFilters">
           <button type="button" class="filter-btn active" onclick="filterJournal('All', this)">All Topics</button>
           <button type="button" class="filter-btn" onclick="filterJournal('Climate News', this)">1. Climate News</button>
@@ -291,9 +878,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         PAGE 6: FINANCE & BUDGET
-    =========================================== -->
+    <!-- PAGE 6: FINANCE & BUDGET -->
     <section id="page-finance" class="page-view">
       <div class="page-banner banner-green">
         <div class="container">
@@ -309,7 +894,7 @@
         <div class="flat-box block-gap">
           <h2>How We Allocate Our Budget</h2>
           <p class="section-sub">Proportional funding across our core student initiatives for the current semester.</p>
-          <div id="allocationBars" style="margin-top: 24px;"></div>
+          <div id="allocationBars"></div>
         </div>
 
         <div class="flat-box">
@@ -329,7 +914,6 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
       <span><strong>Minerva Sustainability Collective</strong> • San Francisco • Tokyo • Buenos Aires • Berlin</span>
@@ -337,7 +921,7 @@
     </div>
   </footer>
 
-  <!-- JOURNAL ARTICLE READER MODAL -->
+  <!-- JOURNAL ARTICLE MODAL -->
   <div id="articleModal" class="modal-backdrop" onclick="if(event.target===this) closeArticleModal()">
     <div class="modal-box">
       <button type="button" class="modal-close" onclick="closeArticleModal()">✕</button>
@@ -345,7 +929,58 @@
     </div>
   </div>
 
+  <!-- Load admin data file, then run page logic inline so buttons ALWAYS work -->
   <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+  <script>
+    function goPage(pageName) {
+      document.querySelectorAll(".page-view").forEach(function(view) {
+        view.classList.remove("active");
+      });
+      var target = document.getElementById("page-" + pageName);
+      if (target) {
+        target.classList.add("active");
+      }
+      document.querySelectorAll(".nav-tab").forEach(function(tab) {
+        tab.classList.toggle("active", tab.getAttribute("data-target") === pageName);
+      });
+      var navLinks = document.getElementById("navLinks");
+      if (navLinks) navLinks.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileNav() {
+      var navLinks = document.getElementById("navLinks");
+      if (navLinks) navLinks.classList.toggle("open");
+    }
+
+    var currentSlideIndex = 0;
+
+    function moveSlide(step) {
+      if (typeof SITE_DATA === "undefined") return;
+      var total = SITE_DATA.pastActivitySlides.length;
+      currentSlideIndex = (currentSlideIndex + step + total) % total;
+      updateCarousel();
+    }
+
+    function setSlide(index) {
+      currentSlideIndex = index;
+      updateCarousel();
+    }
+
+    function updateCarousel() {
+      var track = document.getElementById("carouselTrack");
+      if (track) track.style.transform = "translateX(-" + (currentSlideIndex * 100) + "%)";
+      document.querySelectorAll(".dot").forEach(function(dot, i) {
+        dot.classList.toggle("active", i === currentSlideIndex);
+      });
+    }
+
+    function filterJournal(category, clickedBtn) {
+      document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
+      if (clickedBtn) clickedBtn.classList.add("active");
+      renderJournal(category);
+    }
+
+    function renderJournal(category) {
+      var journalGrid = document.getElementById("journalGrid");
+      if (!
