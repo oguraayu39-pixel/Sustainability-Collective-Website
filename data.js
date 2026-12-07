@@ -1,6 +1,5 @@
 const SITE_DATA = {
   googleLinks: {
-    // Paste your Google Sheet "Publish to web -> Embed" URL below
     financeSheetEmbedUrl: "https://docs.google.com/spreadsheets/d/e/YOUR_SHEET_ID/pubhtml?widget=true&headers=false",
     financeSheetDirectUrl: "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit",
     generalJoinFormUrl: "https://docs.google.com/forms/d/e/YOUR_JOIN_FORM_ID/viewform?embedded=true",
@@ -21,42 +20,41 @@ const SITE_DATA = {
     ]
   },
 
-  // 7 TEAM MEMBERS (Edit names, initials, roles, and short bios here)
   team: [
     {
       initials: "AT",
       name: "Ayu Tseng",
       role: "Co-Lead & Operations",
       city: "San Francisco",
-      bio: "Coordinates cross-city initiatives, rotation drives, and student engagement."
+      bio: "Coordinates cross-city initiatives, end-of-term rotation drives, and student engagement."
     },
     {
       initials: "M2",
       name: "Member 2 (Edit Name)",
       role: "Finance & Transparency Lead",
       city: "San Francisco",
-      bio: "Manages semester budgets, expense tracking, and grant allocations."
+      bio: "Manages semester budgets, expense tracking, and grant allocations across chapters."
     },
     {
       initials: "M3",
       name: "Member 3 (Edit Name)",
       role: "Community Garden Coordinator",
       city: "San Francisco",
-      bio: "Leads weekly planting sessions, soil care, and residence composting."
+      bio: "Leads weekly planting sessions, soil care, and residence hall composting systems."
     },
     {
       initials: "M4",
       name: "Member 4 (Edit Name)",
       role: "Thrift & Circularity Lead",
       city: "Berlin",
-      bio: "Organizes Minerva Spring Thrift, mending workshops, and clothing swaps."
+      bio: "Organizes Minerva Spring Thrift, visible mending workshops, and clothing swaps."
     },
     {
       initials: "M5",
       name: "Member 5 (Edit Name)",
       role: "Low-Carbon Travel Lead",
       city: "Buenos Aires",
-      bio: "Researches low-emission flight routes, overland transit, and verified offsets."
+      bio: "Researches low-emission flight routes, overland rail transit, and verified offsets."
     },
     {
       initials: "M6",
@@ -70,7 +68,7 @@ const SITE_DATA = {
       name: "Member 7 (Edit Name)",
       role: "Journal & Outreach Editor",
       city: "Global",
-      bio: "Edits Beyond Minerva articles, alumni career interviews, and reading lists."
+      bio: "Edits Beyond Minerva articles, alumni career interviews, and curated reading lists."
     }
   ],
 
@@ -78,17 +76,17 @@ const SITE_DATA = {
     {
       date: "2025",
       title: "Rotation Flight Footprint Audit",
-      description: "Measured that a student’s rotation flights emit ~26.75 tons of CO₂, creating our low-carbon flight booking guide."
+      description: "Measured that a student’s rotation flights emit ~26.75 tons of CO₂—nearly double an average US citizen's annual emissions—creating our low-carbon flight booking guide."
     },
     {
       date: "Spring 2026",
       title: "Zero-Waste Rotation Kickoff",
-      description: "Recovered over 140 kg of kitchenware, hangers, and winter coats for incoming students."
+      description: "Recovered over 140 kg of kitchenware, hangers, bedding, and winter coats from departing cohorts for incoming students."
     },
     {
       date: "Fall 2026",
       title: "Plant-Based Rotation Potluck",
-      description: "Hosted student-led vegan cooking nights in San Francisco and Tokyo."
+      description: "Hosted student-led vegan cooking nights in San Francisco and Tokyo showcasing affordable, locally sourced ingredients."
     }
   ],
 
@@ -97,19 +95,19 @@ const SITE_DATA = {
       topic: "General Inquiries & Partnerships",
       person: "Collective Leadership",
       email: "sustainability@minerva.edu",
-      reason: "Collaborations, guest speakers, and student club partnerships."
+      reason: "Collaborations, guest speakers, and cross-university student club partnerships."
     },
     {
       topic: "Low-Carbon Travel & Offsets",
-      person: "Jade & Nele (Travel Working Group)",
+      person: "Fade & Nele (Travel Working Group)",
       email: "jade@minerva.kgi.edu / nele.merholz@minerva.kgi.edu",
-      reason: "Flight emission questions or adding verified offset programs."
+      reason: "Flight emission questions, route planning, or suggesting verified offset organizations."
     },
     {
       topic: "Plant-Based Diet & Cultural Support",
       person: "Plant-Based Peer Mentor",
       email: "tnp_ha@minerva.kgi.edu",
-      reason: "Advice on transitioning to vegan/vegetarian diets or family discussions."
+      reason: "Advice on transitioning to vegan/vegetarian diets, nutrition, or navigating family conversations."
     }
   ],
 
@@ -117,7 +115,7 @@ const SITE_DATA = {
     {
       tag: "San Francisco",
       title: "Rooftop Herb & Compost Workshop",
-      caption: "Students built cedar planter boxes and set up residence-hall compost caddies."
+      caption: "Students built modular cedar planter boxes and set up residence-hall compost caddies."
     },
     {
       tag: "Berlin",
@@ -131,7 +129,6 @@ const SITE_DATA = {
     }
   ],
 
-  // EACH ACTIVITY OPENS ITS OWN FULL PAGE
   currentActivities: [
     {
       id: "community-garden",
@@ -141,15 +138,15 @@ const SITE_DATA = {
       time: "Saturdays, 10:00 AM – 12:30 PM",
       duration: "2.5 Hours (Weekly)",
       budget: "$850 / semester",
-      goal: "Grow 50+ lbs of herbs and greens for student dinners while composting 100% of residence food scraps.",
+      goal: "Grow 50+ lbs of fresh herbs and leafy greens for student communal dinners while composting 100% of residence food scraps.",
       description: "Weekly hands-on gardening sessions covering soil health, companion planting, and closed-loop residence composting.",
       prepared: [
         "Organic heirloom seeds, potting soil, and cedar planter beds",
         "Gardening gloves, trowels, and watering cans",
-        "Vegan iced matcha and oat bars for volunteers"
+        "Vegan iced matcha and freshly baked oat bars for volunteers"
       ],
       formEmbedUrl: "https://docs.google.com/forms/d/e/YOUR_GARDEN_FORM_ID/viewform?embedded=true",
-      formDirectUrl: "https://docs.google.com/forms/d/YOUR_GARDEN_FORM_ID/viewform"
+      formDirectUrl: "https://docs.google.com/forms/d/e/YOUR_GARDEN_FORM_ID/viewform"
     },
     {
       id: "minerva-spring-thrift",
@@ -167,7 +164,7 @@ const SITE_DATA = {
         "Plant-based snacks and iced herbal tea"
       ],
       formEmbedUrl: "https://docs.google.com/forms/d/e/YOUR_THRIFT_FORM_ID/viewform?embedded=true",
-      formDirectUrl: "https://docs.google.com/forms/d/YOUR_THRIFT_FORM_ID/viewform"
+      formDirectUrl: "https://docs.google.com/forms/d/e/YOUR_THRIFT_FORM_ID/viewform"
     },
     {
       id: "rotation-drive",
@@ -185,7 +182,7 @@ const SITE_DATA = {
         "Sanitizing wipes and storage totes"
       ],
       formEmbedUrl: "https://docs.google.com/forms/d/e/YOUR_ROTATION_FORM_ID/viewform?embedded=true",
-      formDirectUrl: "https://docs.google.com/forms/d/YOUR_ROTATION_FORM_ID/viewform"
+      formDirectUrl: "https://docs.google.com/forms/d/e/YOUR_ROTATION_FORM_ID/viewform"
     }
   ],
 
@@ -194,7 +191,7 @@ const SITE_DATA = {
       category: "Climate News",
       date: "Rolling Updates",
       title: "Quality Climate Journalism Without Doomscrolling",
-      summary: "Trusted global news outlets covering climate science, frontline activism, and policy.",
+      summary: "Trusted global news outlets covering climate science, frontline activism, and energy policy.",
       content: `
         <h4>Recommended Outlets</h4>
         <ul>
@@ -210,12 +207,13 @@ const SITE_DATA = {
       category: "Careers in Sustainability",
       date: "Career & Alumni",
       title: "Careers in Sustainability (And Making Any Role Climate-Positive)",
-      summary: "Curated job boards, climate startup incubators, and fellowships for students.",
+      summary: "Curated job boards, climate startup incubators, and fellowships for students across all majors.",
       content: `
         <h4>Job Boards & Newsletters</h4>
         <ul>
           <li><strong>Climate.careers:</strong> Roles aligned with Project Drawdown solutions (Bay Area & global).</li>
           <li><strong>Ed's Clean Energy & Sustainability Jobs List / Green Jobs Network:</strong> Clean energy, ESG, and policy roles.</li>
+          <li><strong>Sustainable Career Pathways:</strong> Comprehensive directory for networking, conferences, and education.</li>
           <li><strong>Josh's Water Jobs:</strong> Hydrology and water-security careers.</li>
           <li><strong>Jobverde & Nachhaltige Jobs:</strong> German sustainability job boards for Berlin rotation.</li>
         </ul>
