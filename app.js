@@ -1,63 +1,70 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile Menu Toggle
-  const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
-  menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-
-  // 1. Render Team Cards (Click to Expand)
-  const teamGrid = document.getElementById("teamGrid");
-  SITE_DATA.team.forEach((member) => {
-    const card = document.createElement("div");
-    card.className = "team-card";
-    card.innerHTML = `
-      <img src="${member.photo}" alt="${member.name}" class="team-photo" />
-      <div class="team-body">
-        <span class="team-role">${member.role} • ${member.city}</span>
-        <h4>${member.name}</h4>
-        <p>${member.shortBio}</p>
-        <div class="team-full-bio">${member.fullBio}</div>
-        <span class="expand-indicator">+ Click to read full intro</span>
-      </div>
-    `;
-    card.addEventListener("click", () => {
-      card.classList.toggle("expanded");
-      const indicator = card.querySelector(".expand-indicator");
-      indicator.textContent = card.classList.contains("expanded")
-        ? "− Click to collapse"
-        : "+ Click to read full intro";
-    });
-    teamGrid.appendChild(card);
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    navLinks.classList.toggle("open");
   });
 
-  // 2. Render Past Experiences
+  // PAGE NAVIGATION SYSTEM (Shows only the selected page)
+  function switchPage(pageName) {
+    document.querySelectorAll(".page-view").forEach((view) => view.classList.remove("active"));
+    const target = document.getElementById(`page-${pageName}`);
+    if (target) target.classList.add("active");
+
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.page === pageName);
+    });
+
+    navLinks.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-page]").forEach((btn) => {
+    btn.addEventListener("click", () => switchPage(btn.dataset.page));
+  });
+
+  // 1. RENDER 7 TEAM MEMBERS (No stock photos, clean cards, no click-to-expand)
+  const teamGrid = document.getElementById("teamGrid");
+  SITE_DATA.team.forEach((m) => {
+    teamGrid.innerHTML += `
+      <div class="member-card">
+        <div class="member-top">
+          <div class="avatar-circle">${m.initials}</div>
+          <div>
+            <strong>${m.name}</strong>
+            <span class="member-role">${m.role} • ${m.city}</span>
+          </div>
+        </div>
+        <p>${m.bio}</p>
+      </div>
+    `;
+  });
+
+  // 2. RENDER PAST EXPERIENCES
   const pastExpGrid = document.getElementById("pastExperiencesGrid");
   SITE_DATA.pastExperiences.forEach((item) => {
     pastExpGrid.innerHTML += `
       <article class="card">
-        <img src="${item.image}" alt="${item.title}" class="card-img" />
-        <div class="card-body">
-          <span class="badge badge-avocado">${item.date}</span>
-          <h4>${item.title}</h4>
-          <p>${item.description}</p>
-        </div>
+        <span class="tag tag-green">${item.date}</span>
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
       </article>
     `;
   });
 
-  // 3. Render Contacts
+  // 3. RENDER CONTACTS
   const contactsGrid = document.getElementById("contactsGrid");
   SITE_DATA.contacts.forEach((c) => {
     contactsGrid.innerHTML += `
-      <div class="contact-card">
-        <h4>${c.department}</h4>
-        <p><strong>Contact:</strong> ${c.person}</p>
+      <div class="card">
+        <span class="tag tag-pink">${c.topic}</span>
+        <h3>${c.person}</h3>
         <p>${c.reason}</p>
-        <span class="contact-email">${c.email}</span>
+        <p style="margin-top:10px; font-weight:700; color:#F44708; word-break:break-all;">${c.email}</p>
       </div>
     `;
   });
 
-  // 4. Render Sliding Carousel for Past Activities
+  // 4. PAST ACTIVITIES CAROUSEL
   const track = document.getElementById("carouselTrack");
   const dotsContainer = document.getElementById("carouselDots");
   let currentSlide = 0;
@@ -65,11 +72,9 @@ document.addEventListener("DOMContentLoaded", () => {
   SITE_DATA.pastActivitySlides.forEach((slide, idx) => {
     track.innerHTML += `
       <div class="carousel-slide">
-        <img src="${slide.image}" alt="${slide.title}" />
-        <div class="carousel-caption">
-          <h3>${slide.title}</h3>
-          <p>${slide.caption}</p>
-        </div>
+        <span class="tag tag-orange">${slide.tag}</span>
+        <h3>${slide.title}</h3>
+        <p style="margin-top:8px;">${slide.caption}</p>
       </div>
     `;
     const dot = document.createElement("button");
@@ -78,58 +83,98 @@ document.addEventListener("DOMContentLoaded", () => {
     dotsContainer.appendChild(dot);
   });
 
-  function goToSlide(index) {
+  function goToSlide(idx) {
     const total = SITE_DATA.pastActivitySlides.length;
-    currentSlide = (index + total) % total;
+    currentSlide = (idx + total) % total;
     track.style.transform = `translateX(-${currentSlide * 100}%)`;
-    document.querySelectorAll(".dot").forEach((d, i) => {
-      d.classList.toggle("active", i === currentSlide);
-    });
+    document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === currentSlide));
   }
 
   document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
   document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
 
-  // 5. Render Current Activities + Individual Activity Page Modal
+  // 5. CURRENT ACTIVITIES -> OPENS DEDICATED INDIVIDUAL PAGE
   const activitiesGrid = document.getElementById("currentActivitiesGrid");
   SITE_DATA.currentActivities.forEach((act) => {
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
-      <div class="card-body">
-        <span class="badge badge-orange">${act.status}</span>
-        <h4>${act.title}</h4>
-        <p><strong>Location:</strong> ${act.location}</p>
-        <p><strong>When:</strong> ${act.time}</p>
-        <p style="margin-top:8px;">${act.description}</p>
-        <div class="card-footer">
-          <button class="btn btn-primary" style="width:100%;">View Activity Details & Sign Up</button>
-        </div>
+      <span class="tag tag-orange">${act.status}</span>
+      <h3>${act.title}</h3>
+      <p><strong>Location:</strong> ${act.location}</p>
+      <p><strong>Time:</strong> ${act.time}</p>
+      <p style="margin-top:8px;">${act.description}</p>
+      <div class="card-bottom">
+        <button class="btn btn-green" style="width:100%;">Open ${act.title} Page →</button>
       </div>
     `;
-    card.querySelector("button").addEventListener("click", () => openActivityModal(act));
+    card.querySelector("button").addEventListener("click", () => openActivityPage(act));
     activitiesGrid.appendChild(card);
   });
 
-  // 6. Render Beyond Minerva Journal + Category Filters
+  function openActivityPage(act) {
+    const container = document.getElementById("activityDetailContainer");
+    const preparedItems = act.prepared.map((p) => `<li>${p}</li>`).join("");
+
+    container.innerHTML = `
+      <button class="btn btn-outline btn-sm" id="backToActivities">← Back to All Activities</button>
+
+      <div class="detail-header">
+        <span class="tag tag-orange">${act.status}</span>
+        <h1 style="font-size:2.2rem; margin:6px 0 10px;">${act.title}</h1>
+        <p style="font-size:1.05rem;">${act.description}</p>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-item"><strong>📍 Location</strong><p>${act.location}</p></div>
+        <div class="meta-item"><strong>🕒 Time</strong><p>${act.time}</p></div>
+        <div class="meta-item"><strong>⏳ Duration</strong><p>${act.duration}</p></div>
+        <div class="meta-item"><strong>💰 Activity Budget</strong><p>${act.budget}</p></div>
+      </div>
+
+      <div class="split-2">
+        <div class="flat-box">
+          <h2>🎯 Goal of the Activity</h2>
+          <p style="margin-top:10px;">${act.goal}</p>
+        </div>
+        <div class="flat-box box-green-tint">
+          <h2>🧰 What Is Prepared</h2>
+          <ul class="simple-list">${preparedItems}</ul>
+        </div>
+      </div>
+
+      <div class="flat-box" style="margin-top:24px;">
+        <div class="sheet-header">
+          <h2>📝 Sign Up as Volunteer or Participant</h2>
+          <a href="${act.formDirectUrl}" target="_blank" class="btn btn-yellow btn-sm">Open Form in New Tab ↗</a>
+        </div>
+        <div class="iframe-wrap">
+          <iframe src="${act.formEmbedUrl}" title="${act.title} Google Form"></iframe>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("backToActivities").addEventListener("click", () => switchPage("activities"));
+    switchPage("activity-detail");
+  }
+
+  // 6. BEYOND MINERVA JOURNAL
   const journalGrid = document.getElementById("journalGrid");
   function renderJournal(category = "All") {
     journalGrid.innerHTML = "";
-    const filtered = category === "All"
+    const list = category === "All"
       ? SITE_DATA.journalArticles
       : SITE_DATA.journalArticles.filter((a) => a.category === category);
 
-    filtered.forEach((art) => {
+    list.forEach((art) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
-        <div class="card-body">
-          <span class="badge badge-pink">${art.category} • ${art.date}</span>
-          <h4>${art.title}</h4>
-          <p>${art.summary}</p>
-          <div class="card-footer">
-            <button class="btn btn-outline btn-sm">Read Full Article →</button>
-          </div>
+        <span class="tag tag-pink">${art.category}</span>
+        <h3>${art.title}</h3>
+        <p>${art.summary}</p>
+        <div class="card-bottom">
+          <button class="btn btn-outline btn-sm">Read Article →</button>
         </div>
       `;
       card.querySelector("button").addEventListener("click", () => openArticleModal(art));
@@ -146,36 +191,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Render Finance Summary, Bars & Google Sheet Embed
+  // 7. FINANCE PAGE
   const fin = SITE_DATA.finance;
   document.getElementById("financeSummaryCards").innerHTML = `
-    <div class="card"><div class="card-body">
-      <span class="badge badge-avocado">Academic Year (${fin.academicYear})</span>
-      <h4>${fin.yearTotalBudget}</h4>
-      <p>Total approved annual collective funding.</p>
-    </div></div>
-    <div class="card"><div class="card-body">
-      <span class="badge badge-orange">Current Semester (${fin.currentSemester})</span>
-      <h4>${fin.semesterBudget}</h4>
-      <p>Allocated across active student initiatives.</p>
-    </div></div>
-    <div class="card"><div class="card-body">
-      <span class="badge badge-pink">Spent to Date</span>
-      <h4>${fin.spentToDate}</h4>
-      <p>Verified receipts logged in our Google Sheet.</p>
-    </div></div>
+    <div class="flat-box box-green-tint">
+      <span class="tag tag-green">Academic Year (${fin.academicYear})</span>
+      <h2 style="font-size:2rem;">${fin.yearTotalBudget}</h2>
+      <p>Total approved annual funding.</p>
+    </div>
+    <div class="flat-box box-yellow-tint">
+      <span class="tag tag-orange">Semester (${fin.currentSemester})</span>
+      <h2 style="font-size:2rem;">${fin.semesterBudget}</h2>
+      <p>Allocated for this semester.</p>
+    </div>
+    <div class="flat-box">
+      <span class="tag tag-pink">Spent to Date</span>
+      <h2 style="font-size:2rem;">${fin.spentToDate}</h2>
+      <p>Logged in our Google Sheet.</p>
+    </div>
   `;
 
   const allocBars = document.getElementById("allocationBars");
   fin.allocations.forEach((item) => {
     allocBars.innerHTML += `
       <div class="alloc-row">
-        <div class="alloc-label">
+        <div class="alloc-top">
           <span>${item.category}</span>
           <span>${item.amount} (${item.percentage}%)</span>
         </div>
-        <div class="progress-bg">
-          <div class="progress-fill" style="width:${item.percentage}%; background:${item.color};"></div>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width:${item.percentage}%; background-color:${item.color};"></div>
         </div>
       </div>
     `;
@@ -183,58 +228,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("financeIframe").src = SITE_DATA.googleLinks.financeSheetEmbedUrl;
   document.getElementById("directSheetLink").href = SITE_DATA.googleLinks.financeSheetDirectUrl;
-  document.getElementById("sharedDriveBtn").href = SITE_DATA.googleLinks.sharedDriveUrl;
 });
 
-// MODAL HELPERS
-const modal = document.getElementById("detailModal");
-const modalBody = document.getElementById("modalBody");
-document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+// INLINE FORMS & ARTICLE MODAL
+function toggleInlineForm(type) {
+  const box = document.getElementById("inlineFormContainer");
+  const title = document.getElementById("inlineFormTitle");
+  const iframe = document.getElementById("inlineFormIframe");
 
-function openActivityModal(act) {
-  const preparedList = act.prepared.map((p) => `<li>${p}</li>`).join("");
-  modalBody.innerHTML = `
-    <span class="badge badge-orange">${act.status}</span>
-    <h2>${act.title}</h2>
-    <p style="margin-top:8px;">${act.description}</p>
-    <div class="activity-meta-grid">
-      <div><strong>📍 Location:</strong><br>${act.location}</div>
-      <div><strong>🕒 Time:</strong><br>${act.time}</div>
-      <div><strong>⏳ Duration:</strong><br>${act.duration}</div>
-      <div><strong>💰 Activity Budget:</strong><br>${act.budget}</div>
-    </div>
-    <div class="modal-content-html">
-      <h4>🎯 Goal of the Activity</h4>
-      <p>${act.goal}</p>
-      <h4>🧰 What Is Prepared (Food, Plants, Equipment)</h4>
-      <ul>${preparedList}</ul>
-      <h4>📝 Sign Up (Volunteer or Participant)</h4>
-      <p class="small-note">Complete the form below or <a href="${act.formDirectUrl}" target="_blank">open Google Form in a new tab ↗</a></p>
-      <div class="iframe-container" style="height:420px;">
-        <iframe src="${act.formEmbedUrl}" title="${act.title} Sign-Up Form"></iframe>
-      </div>
-    </div>
-  `;
-  modal.classList.add("open");
+  if (type === "join") {
+    title.textContent = "Member & Volunteer Sign-Up Form";
+    iframe.src = SITE_DATA.googleLinks.generalJoinFormUrl;
+  } else {
+    title.textContent = "Suggestions, Comments & Ideation Form";
+    iframe.src = SITE_DATA.googleLinks.suggestionFormUrl;
+  }
+  box.style.display = "block";
 }
+
+const articleModal = document.getElementById("articleModal");
+document.getElementById("closeArticleModal").addEventListener("click", () => articleModal.classList.remove("open"));
+articleModal.addEventListener("click", (e) => { if (e.target === articleModal) articleModal.classList.remove("open"); });
 
 function openArticleModal(art) {
-  modalBody.innerHTML = `
-    <span class="badge badge-pink">${art.category} • ${art.date}</span>
-    <h2>${art.title}</h2>
-    <div class="modal-content-html" style="margin-top:16px;">${art.content}</div>
+  document.getElementById("articleModalBody").innerHTML = `
+    <span class="tag tag-pink">${art.category}</span>
+    <h2 style="margin:6px 0 14px;">${art.title}</h2>
+    <div class="article-body">${art.content}</div>
   `;
-  modal.classList.add("open");
-}
-
-function openFormModal(title, url) {
-  modalBody.innerHTML = `
-    <span class="badge badge-avocado">Google Form</span>
-    <h2>${title}</h2>
-    <div class="iframe-container" style="height:480px;">
-      <iframe src="${url}" title="${title}"></iframe>
-    </div>
-  `;
-  modal.classList.add("open");
+  articleModal.classList.add("open");
 }
